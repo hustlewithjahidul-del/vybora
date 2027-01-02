@@ -88,6 +88,18 @@ namespace Vybora.Editor
         {
             BuildAndroidApk();
         }
+
+        /// <summary>
+        /// Pre-Export method for Unity Build Automation (cloud.unity.com).
+        /// Configures Android settings and generates all 5 scenes without double-invoking BuildPipeline.
+        /// Set Pre-Export Method to: Vybora.Editor.VyboraBuildScript.PrepareForUnityCloudBuild
+        /// </summary>
+        public static void PrepareForUnityCloudBuild()
+        {
+            ConfigureAndroidSettings();
+            VyboraSceneBuilder.GenerateAllScenes();
+            Debug.Log("[VyboraBuildScript] Pre-export setup complete for Unity Build Automation.");
+        }
     }
 }
 #endif
