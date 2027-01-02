@@ -259,7 +259,7 @@ namespace Vybora.Editor
 
         private static void EnsureCoreManagers()
         {
-            if (Object.FindFirstObjectByType<GameManager>() != null) return;
+            if (Object.FindAnyObjectByType<GameManager>() != null) return;
             var core = new GameObject("VyboraCore");
             core.AddComponent<SaveManager>();
             core.AddComponent<AudioManager>();
@@ -269,7 +269,7 @@ namespace Vybora.Editor
 
         private static void EnsureEventSystem()
         {
-            if (Object.FindFirstObjectByType<EventSystem>() != null) return;
+            if (Object.FindAnyObjectByType<EventSystem>() != null) return;
             var es = new GameObject("EventSystem");
             es.AddComponent<EventSystem>();
             es.AddComponent<StandaloneInputModule>();

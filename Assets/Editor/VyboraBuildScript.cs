@@ -21,11 +21,16 @@ namespace Vybora.Editor
             PlayerSettings.companyName = "VYBORA Studios";
             PlayerSettings.productName = "VYBORA";
             PlayerSettings.bundleVersion = "1.0.0";
-            PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, PackageName);
+
+            string currentId = PlayerSettings.GetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android);
+            if (string.IsNullOrEmpty(currentId) || currentId.Contains("DefaultCompany"))
+            {
+                PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, PackageName);
+            }
 
             PlayerSettings.Android.bundleVersionCode = 1;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
-            PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)35;
+            PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
 
@@ -35,11 +40,15 @@ namespace Vybora.Editor
             PlayerSettings.allowedAutorotateToLandscapeLeft = true;
             PlayerSettings.allowedAutorotateToLandscapeRight = true;
 
-            // Apply generated custom app icon if present
+            // Apply generated custom app icon matching the exact icon slot count required by Unity Android
             Texture2D icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/Textures/vybora_icon_512.png");
             if (icon != null)
             {
-                PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Android, new[] { icon }, IconKind.Any);
+                int[] sizes = PlayerSettings.GetIconSizes(UnityEditor.Build.NamedBuildTarget.Android, IconKind.Any);
+                int count = sizes != null && sizes.Length > 0 ? sizes.Length : 1;
+                var icons = new Texture2D[count];
+                for (int i = 0; i < count; i++) icons[i] = icon;
+                PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Android, icons, IconKind.Any);
             }
 
             // Mobile quality tuning
